@@ -19,7 +19,7 @@ export default function Home() {
   const [view,   setView]   = useState<View>('home')
   // Ref so the render-loop closure can read the latest view without re-wiring
   const viewRef = useRef<View>('home')
-  viewRef.current = view
+  useEffect(() => { viewRef.current = view }, [view])
 
   // ── Memoised Three.js resources ─────────────────────────────────────────────
   const { trailMat, mainMat, rtA, rtB, quadGeo } = useMemo(() => {
@@ -64,7 +64,7 @@ export default function Home() {
     })
 
     return { trailMat, mainMat, rtA, rtB, quadGeo }
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  }, []) // GPU resources — intentionally created once on mount
 
   // ── Dispose memoised GPU resources on unmount ─────────────────────────────
   useEffect(() => {
